@@ -1,0 +1,8 @@
+ipykernel
+matplotlib
+numpy
+scikit-learn
+scipy
+seaborn
+torch
+torchvision

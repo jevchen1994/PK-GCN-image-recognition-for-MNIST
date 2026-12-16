@@ -1,0 +1,5 @@
+PK-GCN Project Context References.md
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/
