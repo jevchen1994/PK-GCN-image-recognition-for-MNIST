@@ -39,7 +39,8 @@ The split is random and the seed is not fixed, so results may vary.
 
 MNIST downloads into the local `data/` folder on the first run. Change
 `MNIST_ROOT` or `DOWNLOAD_MNIST` in `project_setup.py` to use an existing
-dataset. The data folder is excluded from Git.
+dataset. The data folder is not included in the repository; add `data/` to
+your local Git ignore rules to avoid accidentally committing it.
 
 For compatibility with the original notebook, `project_setup.py` also checks
 `C:\torchlib` for installed modules. Change `EXTRA_MODULE_PATH` if your
