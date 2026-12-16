@@ -16,14 +16,49 @@ exact reproduction of a specific paper variant.
 4. Select a GCN checkpoint by validation loss and evaluate on the separate
    MNIST test set.
 
-The notebook's saved output reports **98.12% test accuracy** for one run.
-The split is random and the seed is not fixed, so results may vary.
+One saved run compared both models on the same 10,000 test images: the CNN
+achieved **98.06%** and the GCN achieved **98.09%**. The comparison uses the
+in-memory CNN that supplied the GCN features and the GCN checkpoint selected
+by validation loss. The split is random and the seed is not fixed, so results
+may vary. Validation data is used both to build the graph and select the GCN
+checkpoint.
+
+## Graph ablation
+
+The final notebook section compares the existing frozen CNN features with two
+new, identically initialized GCNs: one uses an identity graph and the other
+uses a directed misclassification graph. A fixed-seed split divides the CNN
+validation indices in half: one half builds the graph and the other selects
+the best checkpoint and graph by validation loss.
+
+For the normalized graph, entry `(i, j)` starts as the rate of class `i`
+misclassified as class `j`, multiplied by 10. The diagonal is set to 1,
+then each row is normalized to sum to 1. This experimental normalization and
+the notebook's dot-product class scoring are not presented as an exact
+reproduction of either paper variant. Both GCNs use the same initialization,
+minibatch order, and optimizer; unlike the original training cell, they update
+once per minibatch rather than once per image.
+
+Only the selected variant is then evaluated against the CNN on the test set.
+Because the test set has already been inspected in earlier experiments, treat
+these results as exploratory. The ablation uses the current in-memory CNN and
+does not overwrite either saved checkpoint. Its split and training order are
+seeded, but the earlier CNN training and its train/validation split are not.
+The experimental GCN weights are not saved or substituted for the original
+checkpoint.
+
+In the recorded run, identity reached 98.70% validation accuracy
+(loss 0.041733), and the normalized graph reached 98.68% (loss 0.041687).
+The normalized graph was selected by loss and achieved 98.48% on the test
+set versus the CNN's 98.06%. This single run does not establish that the
+graph relationships caused the gain.
 
 ## Files
 
 - `PK-GCN on MNIST.ipynb` - data preparation, training, graph construction,
   and evaluation.
 - `project_setup.py` - notebook imports and data-loading settings.
+- `graph_ablation.py` - normalized-graph and identity-graph experiment.
 - `requirements.txt` - Python packages needed by the notebook.
 - `CNN_model_MNIST.pt` and `GCN_model_MNIST.pt` - saved model weights.
 
